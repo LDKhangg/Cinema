@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  DB:
+    container_name: Cinema_DB
+    image: postgres:13.22-alpine3.22
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: Cinema_database
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 12345
+    ports:
+      - "5432:5432"
+    volumes:
+      - Cinema_DB:/var/lib/postgresql/data
+volumes:
+    Cinema-db-data: {}
